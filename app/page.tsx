@@ -12,7 +12,6 @@ import { Smartphone, ArrowUpRight, Code2, Menu, X, Globe } from "lucide-react";
 import { useSystemSound } from "@/hooks/useSystemSound";
 import ExperienceItem from "@/components/experience-item";
 import ProjectLandscapeCard from "@/components/projects-and-landscape-card";
-import HeroResumeButton from "@/components/hero-resume-button";
 import ExpertiseCard from "@/components/expertise-card";
 import EngineeringSkills from "@/components/engineering-skills-section";
 
@@ -305,7 +304,6 @@ export default function PortfolioPage() {
                 </motion.div>
               ))}
             </div>
-            <HeroResumeButton playClick={playClick} />
 
             {/* 4. DATA COUNTERS (The Experience Stats) */}
             <div className="grid grid-cols-2 md:flex md:gap-20 gap-8 border-t border-white/10 pt-12">
