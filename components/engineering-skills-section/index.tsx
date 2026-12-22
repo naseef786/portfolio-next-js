@@ -3,28 +3,28 @@ import { motion } from "framer-motion";
 const EngineeringSkills = () => {
     const departments = [
         {
+            title: "Mobile Development",
+            skills: ["Flutter", "Dart", "iOS/Android Deployment", "React Native", "Expo Ecosystem", "Mobile UI Patterns"],
+            icon: "📱",
+            gridSpan: ""
+        },
+        {
             title: "Frontend Engineering",
             skills: ["React 18 / Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion"],
             icon: "◈",
-            gridSpan: "md:col-span-1"
-        },
-        {
-            title: "Mobile Development",
-            skills: ["React Native", "Expo Ecosystem", "IOS/Android Deployment", "Mobile UI Patterns"],
-            icon: "📱",
-            gridSpan: "md:col-span-1"
+            gridSpan: ""
         },
         {
             title: "Backend Systems",
             skills: ["Node.js / Express", "PostgreSQL & Prisma", "MongoDB", "REST & GraphQL"],
             icon: "◇",
-            gridSpan: "md:col-span-2" // Makes this card wider for a "Bento" look
+            gridSpan: "lg:col-span-2"
         },
         {
             title: "DevOps & Cloud",
             skills: ["AWS (EC2, S3)", "Docker", "CI/CD Pipelines", "Nginx"],
             icon: "⚙",
-            gridSpan: "md:col-span-2"
+            gridSpan: "lg:col-span-2"
         },
         {
             title: "Tools & Workflow",
@@ -43,13 +43,13 @@ const EngineeringSkills = () => {
                         <div className="w-10 h-[1px] bg-indigo-500" />
                         <p className="font-mono text-indigo-500 tracking-[0.3em] uppercase text-xs">Technical Arsenal</p>
                     </div>
-                    <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none">
+                    <h2 className="text-[clamp(2rem,10vw,3rem)] md:text-[clamp(3rem,7.5vw,6rem)] wrap-anywhere font-black uppercase tracking-tighter leading-none">
                         Core <span className="text-white/20">Competencies</span>
                     </h2>
                 </div>
 
                 {/* BENTO GRID LAYOUT */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {departments.map((dept, index) => (
                         <motion.div
                             key={index}

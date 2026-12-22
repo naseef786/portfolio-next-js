@@ -13,15 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Naseef | Full Stack Developer | MERN & React Native",
-  description: "Portfolio of Muhammad Naseef – Full Stack Developer specializing in React.js, React Native, Node.js, and MERN stack applications. Explore projects, skills, and contact information.",
-  keywords: ["Muhammad Naseef", "Full Stack Developer", "MERN Stack", "React Native", "React.js", "Node.js", "Portfolio", "Web Developer", "JavaScript", "TypeScript"],
+  title: "Muhammad Naseef | Flutter & Full Stack Developer",
+  description: "Portfolio of Muhammad Naseef, a full stack developer building MERN web applications and cross-platform mobile apps with Flutter and React Native.",
+  keywords: ["Muhammad Naseef", "Full Stack Developer", "MERN Stack", "Flutter", "Dart", "React Native", "React.js", "Node.js", "Portfolio", "Web Developer", "JavaScript", "TypeScript"],
   authors:  [{ name: "Muhammad Naseef", url: "https://muhammadnaseef.vercel.app" }],
   robots: "index, follow",
   viewport: "width=device-width, initial-scale=1",
   openGraph: {
-    title: "Muhammad Naseef | Full Stack Developer",
-    description: "Explore the portfolio of Muhammad Naseef, showcasing MERN stack projects, React Native apps, and full stack web development expertise.",
+    title: "Muhammad Naseef | Flutter & Full Stack Developer",
+    description: "Explore Muhammad Naseef's MERN web projects and Flutter and React Native apps for iOS and Android.",
     url: "https://muhammadnaseef.vercel.app",
     siteName: "Muhammad Naseef Portfolio",
     images: [
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Naseef | Full Stack Developer",
-    description: "Portfolio of Muhammad Naseef – React.js, React Native, Node.js, and MERN stack projects.",
+    title: "Muhammad Naseef | Flutter & Full Stack Developer",
+    description: "Portfolio of Muhammad Naseef, featuring MERN web projects and Flutter and React Native mobile apps.",
     images: ["https://muhammadnaseef.vercel.app/og-image.png"],
     creator: "@YourTwitterHandle", // Optional
   },

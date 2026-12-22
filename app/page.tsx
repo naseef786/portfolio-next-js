@@ -8,23 +8,7 @@ import {
   useSpring,
   AnimatePresence
 } from "framer-motion";
-import { FileDown, Download } from "lucide-react";
-import {
-  Github, Linkedin, Mail, ExternalLink,
-  Smartphone, Database, ArrowUpRight,
-  Code2, ChevronLeft, ChevronRight, Menu, X, Globe
-} from "lucide-react";
-import { useInView } from "framer-motion";
-
-import { Navigation, Pagination, Mousewheel, FreeMode, Parallax } from "swiper/modules";
-// --- Swiper Imports ---
-import { Swiper, SwiperSlide } from 'swiper/react';
-// @ts-ignore
-import 'swiper/css';
-// @ts-ignore
-import 'swiper/css/navigation';
-// @ts-ignore
-import 'swiper/css/pagination';
+import { Smartphone, ArrowUpRight, Code2, Menu, X, Globe } from "lucide-react";
 import { useSystemSound } from "@/hooks/useSystemSound";
 import ExperienceItem from "@/components/experience-item";
 import ProjectLandscapeCard from "@/components/projects-and-landscape-card";
@@ -33,20 +17,20 @@ import ExpertiseCard from "@/components/expertise-card";
 import EngineeringSkills from "@/components/engineering-skills-section";
 
 // --- DATA ---
-const MY_PROJECTS = [
+const MOBILE_PROJECTS = [
   {
-    title: "Appointment Booking",
-    desc: "Car detailing booking system with Stripe payments and advanced scheduling.",
-    tags: ["React", "Node.js", "MongoDB", "Stripe", "Material UI"],
-    image: "/images/T-Bros-Website-Screenshot.png",
-    link: "https://t-bros.ca/booking",
-  },
-  {
-    title: "AI Image Platform",
-    desc: "AI background removal & generation platform using Photoroom API.",
-    tags: ["React", "Tailwind", "Redux", "AI"],
-    image: "/images/Tsour-Website-Screenshot.png",
-    link: "https://tsour-dev.ditinus.com",
+    title: "MVP TAP",
+    desc: "Built multiple Flutter modules for MVP TAP, a U.S. sports app where fans tip and follow athletes. I built the iOS and Android versions for a U.S. client and helped deploy both.",
+    tags: ["Flutter", "Dart", "iOS", "Android"],
+    featuredTag: "Flutter",
+    image: "/images/MVP-TAP-Discover.webp",
+    imageAlt: "MVP TAP athlete discovery and news feed",
+    secondaryScreenshot: {
+      src: "/images/MVP-TAP-Profile.webp",
+      alt: "MVP TAP profile setup with fan, athlete, and business roles",
+    },
+    link: "https://mvptap.com/download/",
+    linkLabel: "Get the app",
   },
   {
     title: "FaceMe Live",
@@ -54,13 +38,7 @@ const MY_PROJECTS = [
     tags: ["React Native", "Firebase", "Zego", "Stripe", "Pubnub", "AWS SDK"],
     image: "/images/FaceMe-Website-Screenshot.png",
     link: "https://faceme.live/",
-  },
-  {
-    title: "Travel CRM",
-    desc: "Role-based CRM for travel agencies with MySQL & Firebase.",
-    tags: ["React", "TypeScript", "Firebase", "Tailwind"],
-    image: "/images/Millwoods-CRM-Website-Screenshot.png",
-    link: "http://mwcrmdev.cyberace.site/login",
+    linkLabel: "Visit app website",
   },
   {
     title: "Restaurant Manager",
@@ -68,9 +46,75 @@ const MY_PROJECTS = [
     tags: ["React Native", "TypeScript", "Firebase"],
     image: "/images/RestroManager-Website-Screenshot.png",
     link: "https://play.google.com/store/apps/details?id=com.cyberace.restromanagerplus",
+    linkLabel: "View on Google Play",
   },
 ];
+
+const WEB_PROJECTS = [
+  {
+    title: "Muschio",
+    desc: "A UAE e-commerce storefront for niche and designer fragrances, with an English and Arabic catalog, scent discovery tools, and customizable sample sets.",
+    tags: ["E-commerce", "English & Arabic", "Fragrance Discovery"],
+    image: "/images/Muschio-Website-Screenshot.jpg",
+    imageAlt: "Muschio storefront with its navigation and featured fragrances",
+    link: "https://www.muschio.ae/en",
+    linkLabel: "Visit Muschio",
+  },
+  {
+    title: "Route Wave",
+    desc: "A website for a UAE commercial transport company, showcasing its truck fleet, haulage services, and quote request process.",
+    tags: ["Logistics", "Commercial Transport", "Quote Requests"],
+    image: "/images/Route-Wave-Transport.jpg",
+    imageAlt: "Commercial trucks on a highway near the Dubai skyline",
+    link: "https://routewave.ae/",
+    linkLabel: "Visit Route Wave",
+  },
+  {
+    title: "T-Bros Appointment Booking",
+    desc: "Car detailing booking system with Stripe payments and advanced scheduling.",
+    tags: ["React", "Node.js", "MongoDB", "Stripe", "Material UI"],
+    image: "/images/T-Bros-Website-Screenshot.png",
+    link: "https://t-bros.ca/booking",
+    linkLabel: "Open booking site",
+  },
+  {
+    title: "AI Image Platform",
+    desc: "AI background removal & generation platform using Photoroom API.",
+    tags: ["React", "Tailwind", "Redux", "AI"],
+    image: "/images/Tsour-Website-Screenshot.png",
+  },
+  {
+    title: "Travel CRM",
+    desc: "Role-based CRM for travel agencies with MySQL & Firebase.",
+    tags: ["React", "TypeScript", "Firebase", "Tailwind"],
+    image: "/images/Millwoods-CRM-Website-Screenshot.png",
+    link: "http://mwcrmdev.cyberace.site/login",
+    linkLabel: "Open CRM",
+  },
+];
+
+const PROJECT_GROUPS = [
+  { id: "mobile-projects", title: "Mobile apps", projects: MOBILE_PROJECTS },
+  { id: "web-projects", title: "Web projects", projects: WEB_PROJECTS },
+];
+
 const EXPERIENCES = [
+  {
+    company: "GoOrder",
+    employmentType: "Full-time",
+    location: "United Arab Emirates · On-site",
+    role: "AI Automation and Digital Operations Manager",
+    period: "Feb 2026 — Present",
+    summary: "Build AI-assisted systems and improve day-to-day digital workflows for GoOrder’s restaurant technology platform.",
+    points: [
+      "Build and maintain automation workflows with OpenClaw and Hermes.",
+      "Develop full-stack tools with the MERN stack, React Native, and Python, and maintain API integrations and backend services.",
+      "Manage operational dashboards, monitor systems in real time, and troubleshoot issues.",
+      "Manage restaurant onboarding and operational data, and improve customer support workflows through automation.",
+      "Use AI to generate images and videos and support social media and marketing automation.",
+    ],
+    skills: ["OpenClaw", "Hermes", "AI Automation", "MERN Stack", "React Native", "Python", "API Integrations"],
+  },
   {
     company: "Ditinus Technology Pvt. Ltd",
     location: "Mohali, Punjab",
@@ -82,7 +126,7 @@ const EXPERIENCES = [
       "Optimized AWS environments and handled CI/CD pipelines for high-availability deployment.",
       "Mentored junior developers and enforced high code quality through rigorous reviews."
     ],
-    skills: ["AWS", "Firebase", "Stripe", "React Native", "Redux", "Next.js", "Flutter"]
+    skills: ["Flutter", "React Native", "AWS", "Firebase", "Stripe", "Redux", "Next.js"]
   },
   {
     company: "Bridgeon Solutions LLP",
@@ -111,7 +155,7 @@ function StatItem({ Number, Label }: { Number: string; Label: string }) {
   );
 }
 const RoleSwitcher = () => {
-  const roles = ["MERN Stack", "React Native", "Next.js", "Node.js", "Full Stack", "React"];
+  const roles = ["Flutter", "MERN Stack", "React Native", "Next.js", "Node.js", "Full Stack", "React"];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -144,9 +188,6 @@ const RoleSwitcher = () => {
 export default function PortfolioPage() {
   const containerRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const sectionRef = useRef(null);
-  // Fixes the animation issue by tracking the section instead of individual cards
-  const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
 
   const { scrollYProgress } = useScroll();
   const smoothY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
@@ -246,9 +287,13 @@ export default function PortfolioPage() {
               </div>
             </h1>
 
+            <p className="mb-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+              I build iOS and Android apps with <strong className="text-indigo-300">Flutter</strong> and full-stack web applications with MERN.
+            </p>
+
             {/* 3. DYNAMIC TECH PILLS */}
             <div className="flex flex-wrap gap-2 md:gap-4 mb-16">
-              {["MERN Stack", "React Native", "Next.js 14", "Node.js", "Cloud Architecture"].map((tech, i) => (
+              {["Flutter", "Dart", "React Native", "MERN Stack", "Next.js 14", "Node.js", "Cloud Architecture"].map((tech, i) => (
                 <motion.div
                   key={tech}
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -277,85 +322,54 @@ export default function PortfolioPage() {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-7xl font-black mb-12 tracking-tighter uppercase">Expertise</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ExpertiseCard icon={<Smartphone />} title="Mobile App Development" desc="Build cross-platform features with Flutter and Dart, create React Native apps, and support iOS and Android releases." />
             <ExpertiseCard icon={<Code2 />} title="Full Stack" desc="MERN stack specialist. Scalable backends with optimized React/Next.js frontends." />
-            <ExpertiseCard icon={<Smartphone />} title="Mobile First" desc="High-performance React Native apps with cross-platform excellence." />
             <ExpertiseCard icon={<Globe />} title="SEO & Scale" desc="Next.js architectures designed for high search visibility and user conversion." />
           </div>
         </div>
       </section>
 
-      {/* --- 5. PREMIUM PROJECT SLIDER --- */}
       <section
         id="projects"
-        ref={sectionRef}
-        className="py-20 md:py-20 bg-[#030303] text-white overflow-hidden"
+        aria-labelledby="projects-heading"
+        className="scroll-mt-24 bg-[#030303] px-6 py-16 text-white md:px-12 md:py-24"
       >
-        <div className="max-w-350 mx-auto px-6 md:px-20">
-
-          {/* --- HEADER --- */}
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 md:mb-20 gap-8">
-            <div className="max-w-2xl">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                className="flex items-center gap-3 mb-6"
-              >
-                <span className="w-12 h-[1px] bg-indigo-500"></span>
-                <span className="text-indigo-500 font-mono text-xs tracking-widest uppercase">Case Studies</span>
-              </motion.div>
-              <motion.h3
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.1 }}
-                className="text-6xl md:text-8xl font-black tracking-tighter uppercase leading-[0.9]"
-              >
-                Selected <br /> <span className="text-white/20">Works.</span>
-              </motion.h3 >
-            </div>
-
-            {/* Custom Navigation */}
-            <div className="flex gap-4">
-              <button onClick={playClick} className="swiper-prev-btn w-14 h-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all group">
-                <ChevronLeft className="group-hover:-translate-x-1 transition-transform" />
-              </button>
-              <button onClick={playClick} className="swiper-next-btn w-14 h-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all group">
-                <ChevronRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
-
-          {/* --- SLIDER --- */}
-          <Swiper
-            modules={[Navigation, Pagination, Mousewheel, FreeMode, Parallax]}
-            parallax={true}
-            spaceBetween={40}
-            slidesPerView={1}
-            speed={1000}
-            grabCursor={true}
-            watchSlidesProgress={true}
-            navigation={{ nextEl: '.swiper-next-btn', prevEl: '.swiper-prev-btn' }}
-            onSlideChange={playClick}
-            breakpoints={{
-              1024: { slidesPerView: 1.5 }, // Shows half of the next desktop screenshot
-              1440: { slidesPerView: 1.8 },
-            }}
-            className="!overflow-visible"
-          >
-            {MY_PROJECTS.map((project, i) => (
-              <SwiperSlide key={i}>
-                <ProjectLandscapeCard
-                  project={project}
-                  index={i}
-                  parentInView={isInView}
-                  playClick={playClick}
-                />
-              </SwiperSlide>
+        <div className="mx-auto max-w-7xl">
+          <header className="mb-9 flex flex-wrap items-end justify-between gap-5 border-b border-white/10 pb-6">
+            <h2 id="projects-heading" className="text-5xl font-black uppercase leading-none tracking-tighter sm:text-6xl lg:text-7xl">
+              Projects
+            </h2>
+            <nav aria-label="Project categories" className="flex flex-wrap gap-2">
+              {PROJECT_GROUPS.map(({ id, title }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={playClick}
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm font-medium text-white/80 transition-colors hover:border-indigo-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-300"
+                >
+                  {title}
+                </a>
+              ))}
+            </nav>
+          </header>
+          <div className="space-y-12 md:space-y-16">
+            {PROJECT_GROUPS.map(({ id, title, projects }) => (
+              <section key={id} aria-labelledby={id} className="min-w-0">
+                <h3 id={id} tabIndex={-1} className="mb-5 scroll-mt-28 text-2xl font-bold tracking-tight sm:text-3xl">
+                  {title}
+                </h3>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {projects.map((project) => (
+                    <ProjectLandscapeCard key={project.title} project={project} playClick={playClick} />
+                  ))}
+                </div>
+              </section>
             ))}
-          </Swiper>
+          </div>
         </div>
       </section>
 
-      <section id="experience" className=" md:py-32 bg-[#030303] text-white px-6 md:px-20">
+      <section id="experience" className="scroll-mt-24 md:py-32 bg-[#030303] text-white px-6 md:px-20">
         <div className="max-w-7xl mx-auto">
 
           {/* --- SECTION HEADER --- */}
@@ -381,7 +395,7 @@ export default function PortfolioPage() {
           {/* --- EXPERIENCE LIST --- */}
           <div className="flex flex-col border-t border-white/10">
             {EXPERIENCES.map((exp, i) => (
-              <ExperienceItem key={i} exp={exp} index={i} />
+              <ExperienceItem key={exp.company} exp={exp} index={i} />
             ))}
           </div>
         </div>
@@ -425,10 +439,10 @@ export default function PortfolioPage() {
               href="mailto:muhammadnaseef140@gmail.com"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="group relative inline-flex items-center gap-4 bg-black text-white px-10 py-6  rounded-full text-xl md:text-3xl font-bold transition-all hover:bg-indigo-600 shadow-2xl"
+              className="group relative inline-flex max-w-full items-center gap-2 sm:gap-4 bg-black text-white px-4 sm:px-10 py-6 rounded-full text-base sm:text-xl md:text-3xl font-bold transition-all hover:bg-indigo-600 shadow-2xl"
             >
-              muhammadnaseef140@gmail.com
-              <ArrowUpRight className="group-hover:rotate-45 transition-transform duration-300" size={32} />
+              <span className="min-w-0 wrap-anywhere">muhammadnaseef140@gmail.com</span>
+              <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:rotate-45 sm:size-8" />
             </motion.a>
           </div>
 
@@ -452,8 +466,13 @@ export default function PortfolioPage() {
             {/* Column 2: Navigation */}
             <div className="flex flex-col gap-3">
               <p className="font-mono text-[10px] uppercase text-indigo-500 mb-2">Navigation</p>
-              {['Home', 'Work', 'Expertise', 'About'].map((item) => (
-                <a key={item} href={`#${item.toLowerCase()}`} className="font-bold hover:text-indigo-600 transition-colors w-fit">{item}</a>
+              {[
+                { label: "Home", href: "#home" },
+                { label: "Work", href: "#projects" },
+                { label: "Expertise", href: "#expertise" },
+                { label: "Experience", href: "#experience" },
+              ].map(({ label, href }) => (
+                <a key={href} href={href} className="font-bold hover:text-indigo-600 transition-colors w-fit">{label}</a>
               ))}
             </div>
 
