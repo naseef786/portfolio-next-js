@@ -310,7 +310,7 @@ export default function PortfolioPage() {
             {/* 4. DATA COUNTERS (The Experience Stats) */}
             <div className="grid grid-cols-2 md:flex md:gap-20 gap-8 border-t border-white/10 pt-12">
               <StatItem Number="03+" Label="Years of Experience" />
-              <StatItem Number="15+" Label="Projects Delivered" />
+              <StatItem Number="25+" Label="Projects Delivered" />
               <StatItem Number="100%" Label="Client Satisfaction" />
             </div>
           </motion.div>
