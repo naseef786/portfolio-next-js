@@ -55,7 +55,7 @@ const WEB_PROJECTS = [
     title: "Muschio",
     desc: "A UAE e-commerce storefront for niche and designer fragrances, with an English and Arabic catalog, scent discovery tools, and customizable sample sets.",
     tags: ["E-commerce", "English & Arabic", "Fragrance Discovery"],
-    image: "/images/Muschio-Website-Screenshot.jpg",
+    image: "/images/Muschio-Storefront-Screenshot.jpg",
     imageAlt: "Muschio storefront with its navigation and featured fragrances",
     link: "https://www.muschio.ae/en",
     linkLabel: "Visit Muschio",
